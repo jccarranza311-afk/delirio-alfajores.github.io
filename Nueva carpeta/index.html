@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delirio Alfajores | Repostería Artesanal</title>
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --crema: #FDF8F3;
+            --cacao: #4A2C2A;
+            --dulce-leche: #C68E56;
+            --rojo-terciopelo: #8B0000;
+            --gris-piedra: #EAE0D5;
+            --shadow: 0 10px 30px rgba(74, 44, 42, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--crema);
+            color: var(--cacao);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Navegación --- */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(253, 248, 243, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--cacao);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cacao);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dulce-leche);
+        }
+
+        /* --- Hero Section con imagen responsive --- */
+.hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-content {
+          position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+    width: 100%;
+    max-width: 800px;
+    pointer-events: none; /* para que los botones sigan funcionando */
+}
+
+.hero-content * {
+    pointer-events: auto; /* reactiva clics en botones */
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #000000; /* Negro */
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-weight: 300;
+    color: #000000;
+    text-shadow: 1px 1px 4px rgba(255,255,255,0.5);
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+}
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--dulce-leche);
+            color: white;
+            border: 2px solid var(--dulce-leche);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--cacao);
+        }
+
+        /* --- Secciones Generales --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--dulce-leche);
+            margin: 15px auto;
+        }
+
+        /* --- Productos --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--cacao);
+        }
+
+        .benefits {
+            margin-top: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            background: var(--gris-piedra);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .benefit-item i {
+            color: var(--dulce-leche);
+        }
+
+        /* --- Identidad --- */
+        .identity-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .color-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .campaign-msg {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--cacao);
+            border-left: 5px solid var(--dulce-leche);
+            padding-left: 20px;
+        }
+
+        /* --- Multimedia --- */
+        .multimedia-bg {
+            background-color: var(--gris-piedra);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .media-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* --- Sobre Nosotros --- */
+        .about {
+            background: linear-gradient(rgba(253, 248, 243, 0.9), rgba(253, 248, 243, 0.9)),
+                        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--cacao);
+            color: var(--crema);
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--crema);
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--dulce-leche);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(253, 248, 243, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .identity-container, .media-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-cookie-bite" style="color: var(--dulce-leche);"></i>
+            DELIRIO ALFAJORES
+        </a>
+        <div class="nav-links">
+            <a href="#productos">Productos</a>
+            <a href="#identidad">Identidad</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="hero">
+    <img src="banner.png" alt="Banner Delirio Alfajores" class="hero-img">
+    <div class="hero-content">
+        <h1>Un Delirio de Sabor en Cada Bocado</h1>
+        <p>Descubre la combinación perfecta entre tradición, suavidad y el auténtico dulce de leche artesanal.</p>
+        <div class="btn-group">
+            <a href="#" class="btn btn-primary">Comprar ahora</a>
+            <a href="#" class="btn btn-primary">Conoce más</a>
+        </div>
+    </div>
+</section>
+
+    <!-- 2. Sección Producto -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros Alfajores</h2>
+       <div class="products-grid">
+    <!-- Producto 1: Clásico -->
+    <div class="product-card">
+        <img src="img/alfajor-clasico.png" alt="Alfajor Clásico de Maicena" class="product-img">
+        <div class="product-info">
+            <h3>Clásico de Maicena</h3>
+            <p>La tradición en su punto más tierno, con abundante coco rallado y suavidad extrema.</p>
+        </div>
+    </div>
+    <!-- Producto 2: Chocolate -->
+    <div class="product-card">
+        <img src="img/alfajor-chocolate.png" alt="Alfajor Chocolate Gourmet" class="product-img">
+        <div class="product-info">
+            <h3>Chocolate Gourmet</h3>
+            <p>Cubierto con chocolate premium 70% cacao y un corazón de dulce de leche sedoso.</p>
+        </div>
+    </div>
+    <!-- Producto 3: Red Velvet -->
+    <div class="product-card">
+        <img src="img/alfajor-redvelvet.png" alt="Alfajor Red Velvet" class="product-img">
+        <div class="product-info">
+            <h3>Red Velvet</h3>
+            <p>Nuestra versión sofisticada con masa de terciopelo rojo y un toque de crema especial.</p>
+        </div>
+    </div>
+</div>
+
+        <div class="benefits">
+            <div class="benefit-item"><i class="fas fa-check-circle"></i> Elaborados artesanalmente</div>
+            <div class="benefit-item"><i class="fas fa-check-circle"></i> Ingredientes seleccionados</div>
+            <div class="benefit-item"><i class="fas fa-check-circle"></i> Relleno abundante</div>
+            <div class="benefit-item"><i class="fas fa-check-circle"></i> Textura suave y fresca</div>
+        </div>
+    </section>
+
+    <!-- 3. Sección Identidad -->
+    <section id="identidad" style="background-color: white;">
+        <h2 class="section-title">Nuestra Identidad</h2>
+        <div class="identity-container">
+            <div>
+                <h3 style="margin-bottom: 20px;">Paleta de Colores</h3>
+                <div class="color-palette">
+                    <div class="color-circle" style="background-color: #FDF8F3;" title="Crema suave"></div>
+                    <div class="color-circle" style="background-color: #4A2C2A;" title="Cacao oscuro"></div>
+                    <div class="color-circle" style="background-color: #C68E56;" title="Dulce de leche"></div>
+                    <div class="color-circle" style="background-color: #8B0000;" title="Rojo terciopelo"></div>
+                    <div class="color-circle" style="background-color: #EAE0D5;" title="Gris piedra"></div>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h3 style="font-family: 'Playfair Display'; font-size: 2rem;">Playfair Display</h3>
+                    <p style="font-family: 'Poppins'; font-size: 1.1rem; color: #666;">Poppins para textos y lectura clara.</p>
+                </div>
+            </div>
+            <div>
+                <p class="campaign-msg">
+                    "Convertimos momentos cotidianos en experiencias inolvidables a través del sabor artesanal que despierta emociones."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Sección Multimedia -->
+    <section class="multimedia-bg">
+        <h2 class="section-title">Vive la Experiencia Delirio</h2>
+        <div class="media-grid">
+            <div class="media-card">
+                <i class="fas fa-music" style="font-size: 2rem; color: var(--dulce-leche); margin-bottom: 15px;"></i>
+                <h3>Nuestro Jingle</h3>
+                <p>La melodía de la dulzura</p>
+                <audio controls class="audio-player">
+                    <source src="#" type="audio/mpeg">
+                    Tu navegador no soporta el audio.
+                </audio>
+            </div>
+            <div class="media-card">
+                <i class="fas fa-microphone-alt" style="font-size: 2rem; color: var(--dulce-leche); margin-bottom: 15px;"></i>
+                <h3>El Podcast</h3>
+                <p>Historias detrás de cada receta</p>
+                <br>
+                <a href="#" class="btn btn-primary" style="display: inline-block;">Escuchar ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Sección Sobre Nosotros -->
+    <section id="nosotros" class="about">
+        <div class="about-content">
+            <h2 class="section-title">Sobre Delirio Alfajores</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                En Delirio Alfajores creemos que los mejores recuerdos se construyen alrededor de los pequeños placeres. Nacimos con la pasión de crear alfajores artesanales que combinan tradición, calidad y un sabor inolvidable.
+            </p>
+            <p>
+                Cada pieza es elaborada cuidadosamente con ingredientes seleccionados para brindar una experiencia única en cada bocado. Nuestro compromiso es llevar dulzura y felicidad a cada momento especial.
+            </p>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div>
+                <span class="footer-logo">DELIRIO ALFAJORES</span>
+                <p>"Un Delirio de Sabor en Cada Bocado"</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="contact-info">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-envelope"></i> contacto@delirioalfajores.com</p>
+                <p><i class="fas fa-phone"></i> +57 300 XXX XXXX</p>
+                <p><i class="fas fa-map-marker-alt"></i> Colombia</p>
+            </div>
+            <div>
+                <h3>Horarios</h3>
+                <p>Lunes a Sábado</p>
+                <p>08:00 AM - 07:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2023 Delirio Alfajores. Todos los derechos reservados. | Diseñado para la excelencia.
+        </div>
+    </footer>
+
+</body>
+</html>
